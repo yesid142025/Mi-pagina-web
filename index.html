@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmocionIQ - Maestría en Inteligencia Emocional</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --gradient1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.glass {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            background: var(--gradient1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: stars 20s linear infinite;
+        }
+
+        @keyframes stars {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            animation: slideInDown 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideInUp 1s ease 0.3s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient2);
+            color: white;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .pillars {
+            padding: 5rem 0;
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-desc {
+            font-size: 1.2rem;
+            color: var(--dark);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pillar-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient2);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+
+        .pillar-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: var(--gradient3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        }
+
+        .pillar-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .pillar-desc {
+            color: var(--dark);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .interactive {
+            padding: 5rem 0;
+            background: var(--gradient1);
+            color: white;
+        }
+
+        .emotion-meter {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .meter-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .emotion-circles {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .emotion-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .emotion-circle:hover {
+            transform: scale(1.1);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .emotion-circle.active {
+            background: var(--gradient2);
+            transform: scale(1.15);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.5);
+        }
+
+        .emotion-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .emotion-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .emotion-feedback {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefits {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            background: var(--light);
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .benefit-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .personality-test {
+            padding: 5rem 0;
+            background: var(--gradient2);
+            color: white;
+        }
+
+        .test-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .test-question {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(15px);
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.5s ease;
+        }
+
+        .test-question.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .answer-options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .answer-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid transparent;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .answer-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.02);
+        }
+
+        .answer-btn.selected {
+            background: var(--accent);
+            border-color: white;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .test-result {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 2rem;
+            backdrop-filter: blur(15px);
+            display: none;
+        }
+
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .emotion-circles {
+                justify-content: center;
+            }
+            
+            .emotion-circle {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="nav-container">
+            <div class="brand">🧠 EmocionIQ</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Inicio</a></li>
+                    <li><a href="#pillars" class="nav-link">Pilares</a></li>
+                    <li><a href="#interactive" class="nav-link">Interactivo</a></li>
+                    <li><a href="#benefits" class="nav-link">Beneficios</a></li>
+                    <li><a href="#test" class="nav-link">Test</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">EmocionIQ</h1>
+            <p class="hero-subtitle">Transforma tu vida dominando el arte de las emociones inteligentes</p>
+            <div class="hero-buttons">
+                <a href="#pillars" class="btn btn-primary">Descubre los Pilares</a>
+                <a href="#test" class="btn btn-outline">Evalúa tu IE</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="pillars" id="pillars">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Los 5 Pilares de la IE</h2>
+                <p class="section-desc">Domina estos elementos fundamentales para desarrollar una inteligencia emocional excepcional</p>
+            </div>
+            
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon">🎯</div>
+                    <h3 class="pillar-title">Autoconciencia</h3>
+                    <p class="pillar-desc">Desarrolla la capacidad de reconocer y comprender tus emociones en tiempo real, identificando patrones y triggers emocionales.</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">⚖️</div>
+                    <h3 class="pillar-title">Autorregulación</h3>
+                    <p class="pillar-desc">Aprende a gestionar y controlar tus respuestas emocionales, manteniendo el equilibrio en situaciones desafiantes.</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">🔥</div>
+                    <h3 class="pillar-title">Automotivación</h3>
+                    <p class="pillar-desc">Cultiva la pasión interna y la perseverancia para alcanzar tus metas, manteniendo el optimismo ante los obstáculos.</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">💙</div>
+                    <h3 class="pillar-title">Empatía</h3>
+                    <p class="pillar-desc">Desarrolla la habilidad de comprender y conectar con las emociones de otros, creando vínculos más profundos.</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">🤝</div>
+                    <h3 class="pillar-title">Habilidades Sociales</h3>
+                    <p class="pillar-desc">Perfecciona tu capacidad para comunicarte, influir positivamente y construir relaciones sólidas y duraderas.</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">🧘</div>
+                    <h3 class="pillar-title">Mindfulness</h3>
+                    <p class="pillar-desc">Practica la atención plena para vivir el presente con consciencia y responder en lugar de reaccionar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="interactive" id="interactive">
+        <div class="container">
+            <div class="emotion-meter">
+                <h2 class="meter-title">¿Cómo te sientes ahora?</h2>
+                <p>Haz clic en la emoción que mejor describa tu estado actual</p>
+                
+                <div class="emotion-circles">
+                    <div class="emotion-circle" onclick="selectEmotion('feliz')">
+                        <span class="emotion-emoji">😊</span>
+                        <span class="emotion-label">Feliz</span>
+                    </div>
+                    <div class="emotion-circle" onclick="selectEmotion('tranquilo')">
+                        <span class="emotion-emoji">😌</span>
+                        <span class="emotion-label">Tranquilo</span>
+                    </div>
+                    <div class="emotion-circle" onclick="selectEmotion('estresado')">
+                        <span class="emotion-emoji">😰</span>
+                        <span class="emotion-label">Estresado</span>
+                    </div>
+                    <div class="emotion-circle" onclick="selectEmotion('motivado')">
+                        <span class="emotion-emoji">🚀</span>
+                        <span class="emotion-label">Motivado</span>
+                    </div>
+                    <div class="emotion-circle" onclick="selectEmotion('confundido')">
+                        <span class="emotion-emoji">🤔</span>
+                        <span class="emotion-label">Confundido</span>
+                    </div>
+                </div>
+                
+                <div class="emotion-feedback" id="emotionFeedback">
+                    Selecciona una emoción para recibir consejos personalizados
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Beneficios de la Inteligencia Emocional</h2>
+                <p class="section-desc">Descubre cómo la IE puede transformar todas las áreas de tu vida</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <span class="benefit-icon">💼</span>
+                    <h3 class="benefit-title">Éxito Profesional</h3>
+                    <p>Mejora tu liderazg
+<section id="contacto" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: white; padding: 4rem 0;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; text-align: center;">
+            <h3 style="font-size: 2rem; font-weight: bold; margin-bottom: 1rem; color: #f39c12;">Contacto</h3>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem;">¡Estoy aquí para ayudar a tus ideas cobrar vida!</p>
+            <div style="margin-bottom: 2rem;">
+                <p style="margin-bottom: 0.5rem;"><strong>Nombre:</strong> Edgar Yesid Pinto Rojas</p>
+                <p style="margin-bottom: 1.5rem;"><strong>Correo:</strong> <a href="mailto:pintoyesid29@gmail.com" style="color: #f39c12; text-decoration: none;">pintoyesid29@gmail.com</a></p>
+            </div>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">&copy; 2025 Edgar Yesid Pinto Rojas. Todos los derechos reservados.</p>
+        </div>
+    </section>
+
+</body>
+</html>
